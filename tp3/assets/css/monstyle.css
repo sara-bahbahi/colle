@@ -1,0 +1,60 @@
+.my_navbar{
+    background-color: #FEFBF0;
+    
+}
+
+.choice{
+    color:#715135;
+    font-weight: bold;
+    margin-left: 40px;
+
+}
+
+.choice:hover{
+    color: #705c4a!important;
+}
+
+.parent{
+    display: flex;
+    gap: 20px;
+}
+
+h1{
+    margin-left:150px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 50px;
+    font-weight: 50px;
+    color: #715135;
+}
+
+#p1{
+    font-size: 30px;
+    font-weight: 50px;
+    color: #715135;
+    margin-right: 20px;
+}
+
+.my_navbar .navbar-nav{
+    gap:200px;
+    margin-right:auto;
+    margin-left: auto;
+}
+
+
+.btn0{
+    background-color: #685646;
+    color: #FEFBF0;
+    font-weight: bold;
+    border-radius: 10px;
+    margin-right: 440px;
+    margin-bottom: 20px;
+    
+    padding: 10px 14px;
+    margin-top: 450px;
+}
+
+.child {
+    display: flex;
+    margin-left: 240px;
+}
+
