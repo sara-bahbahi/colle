@@ -1,59 +1,198 @@
-.my_navbar{
-    background-color: #FEFBF0;
-    
+
+:root {
+    --cream: #FEFBF0;
+    --brown: #685646;
+    --brown-dark: #715135;
+    --brown-hover: #705c4a;
+    --gold: #B08A5B;          
+    --text: #3a3128;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(104, 86, 70, 0.12);
+    --shadow-hover: 0 12px 28px rgba(104, 86, 70, 0.22);
 }
 
-.choice{
-    color:#715135;
+
+body {
+    background-color: #fff;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h3 {
+    color: var(--brown-dark);
+}
+
+
+.my_navbar {
+    background-color: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0.5rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.my_navbar .navbar-nav {
+    gap: clamp(1rem, 6vw, 8rem);   
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.choice {
+    color: var(--brown-dark);
     font-weight: bold;
-    margin-left: 40px;
-
+    margin-left: 0;                
+    position: relative;
+    transition: color 0.2s ease;
 }
 
-.choice:hover{
-    color: #705c4a!important;
+.choice::after {                  
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.25s ease;
 }
 
-main header{
+.choice:hover {
+    color: var(--brown-hover) !important;
+}
+
+.choice:hover::after {
+    width: 100%;
+}
+
+@media (max-width: 575.98px) {
+    .my_navbar {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .my_navbar .navbar-nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+    }
+}
+
+main header {
     text-align: center;
-    margin:40px auto;
-    padding-bottom: 20px;
-    padding-top: 20px;
+    margin: 40px auto;
+    padding: 20px 0;
 }
 
-.image{
+main header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+}
+
+main header h1::after {           
+    content: "";
+    display: block;
+    width: 70px;
+    height: 3px;
+    margin: 12px auto 0;
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+main header p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #6b5d50;
+}
+
+
+.card {
+    border: none;
+    border-radius: var(--radius);
+    overflow: hidden;             
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.image {
     width: 100%;
     height: 350px;
-    object-fit: cover; 
+    object-fit: cover;
+    transition: transform 0.5s ease;
 }
 
-.my_navbar .navbar-nav{
-    gap:200px;
-    margin-right:auto;
-    margin-left: auto;
+.card:hover .image {
+    transform: scale(1.05);      
 }
 
-.buttons{
-    display: flex;
-    gap:1000px
-}
-
-.btn2{
-    background-color: #685646;
-    color: #FEFBF0;
-    font-weight: bold;
-    border-radius: 10px;
-    margin-left: 40px;
-    margin-right: 20px;
-    margin-bottom: 20px;
-    padding: 10px 14px;
-}
-
-.text{
+.card .text {
     text-align: center;
+    padding: 1.25rem 1.25rem 1.5rem;
+    background: #fff;
+    position: relative;            
 }
 
-span{
+.card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    font-size: 0.92rem;
+    color: #6b5d50;
+    margin: 0.75rem 0 0;
+    line-height: 1.5;
+}
+
+
+.card span {
+    display: inline-block;
     font-weight: bold;
-    color: rgb(224, 195, 157);
+    font-size: 1.05rem;
+    color: var(--gold);
+    padding: 2px 14px;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;  
+    padding: 0 40px 20px;
+}
+
+.btn2 {
+    background-color: var(--brown);
+    color: var(--cream);
+    font-weight: bold;
+    border: 2px solid var(--brown);
+    border-radius: 10px;
+    padding: 10px 20px;
+    margin: 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn2:hover {
+    background-color: transparent;
+    color: var(--brown);
+    transform: translateY(-2px);
+}
+
+.btn2:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }
